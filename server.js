@@ -9,7 +9,7 @@ const port = 3000;
 const API_KEY = process.env.API_KEY || "123";
 
 app.get("/", (req, res) => {
-    res.send("Hello! My Baackend server is working.");
+    res.send("Hello! My backend server is working.");
 });
 
 app.use((req, res, next) => {
@@ -19,14 +19,12 @@ app.use((req, res, next) => {
     next();
 });
 
-app.get("/" , (req, res) => {
-    res.send("Hello! My backend server is working.");
-});
-
 app.get("/about", aboutController);
 
 app.get("/users", (req, res) => {
-    res.json({ userId: req.params.id })
+    res.json({
+        name: req.query.name
+    });
 });
 
 app.get("/users/:id", (req, res) => {
@@ -35,17 +33,15 @@ app.get("/users/:id", (req, res) => {
     });
 });
 
-app.get("/users", (req, res) => {
-    res.json({
-        name: req.query.name
-    });
-});
-
 app.use((req, res) => {
     res.status(404).json({ error: "Not found", path: req.originalUrl });
 });
 
-app.listen(port, () => {
-    console.log(err);
+app.use((err, req, res, next) => {
+    console.error(err);
     res.status(500).json({ error: "Internal server error" });
+});
+
+app.listen(port, () => {
+    console.log(`server is running on port ${port}`);
 });
