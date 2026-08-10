@@ -37,7 +37,6 @@ app.use((req, res) => {
     res.status(404).json({ error: "Not found", path: req.originalUrl });
 });
 
-// error handler — the 4th arg is how Express identifies it; do not remove
 app.use((err, req, res, next) => {
     console.error(err);
     res.status(500).json({ error: "Internal server error" });
